@@ -137,7 +137,7 @@ export default function DoctorProfilePage() {
         </div>
       )}
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <form onSubmit={handleSubmit(onSubmit)}>
           <Card className="p-6">
             <div className="grid gap-4 sm:grid-cols-2">

@@ -15,7 +15,7 @@ export function DateStrip({ firstDate, value, onChange }) {
       <button onClick={() => scroll(-1)} className="hidden rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 sm:block" aria-label="Earlier dates">
         <ChevronLeft className="h-5 w-5" />
       </button>
-      <div ref={ref} className="flex flex-1 gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+      <div ref={ref} className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {dates.map((d, i) => (
           <button
             key={d}

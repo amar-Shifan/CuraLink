@@ -91,7 +91,7 @@ export default function CheckoutPage() {
         </Badge>
       </div>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-[1fr_340px]">
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_340px]">
         <Card className="p-6">
           {order.mode === 'mock' ? (
             <>

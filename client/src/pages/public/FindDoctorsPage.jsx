@@ -58,7 +58,7 @@ export default function FindDoctorsPage() {
         <p className="mt-1 text-sm text-slate-500">Verified doctors available for online consultation.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className={showFilters ? 'block' : 'hidden lg:block'}>
           <Card className="p-5 lg:sticky lg:top-24">
             <div className="mb-4 flex items-center justify-between lg:hidden">

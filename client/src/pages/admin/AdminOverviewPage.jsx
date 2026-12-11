@@ -28,7 +28,7 @@ export default function AdminOverviewPage() {
         )}
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_300px]">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <Card className="p-5">
           <div className="mb-4 flex items-center gap-2">
             <Activity className="h-4 w-4 text-primary-600" />
