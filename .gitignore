@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# env files (keep the .env.example templates)
+.env
+.env.*
+!.env.example
+
+# build / test output
+dist/
+coverage/
+
+# uploaded files (local storage mode)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# logs / OS / editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
