@@ -1,7 +1,7 @@
-import mongoose from 'mongoose';
 import { Appointment } from '../models/Appointment.js';
 import { DoctorProfile } from '../models/DoctorProfile.js';
 import { User } from '../models/User.js';
+import { findPublicDoctor } from '../services/doctor.service.js';
 import { saveFile } from '../services/storage.service.js';
 import { bookingWindow, getAvailableSlots } from '../services/slots.service.js';
 import { badRequest, notFound } from '../utils/AppError.js';
@@ -70,14 +70,6 @@ export async function searchDoctors(req, res) {
 
   const items = result.items.map((p) => publicDoctor(p, p.user));
   res.json(paginated(items, result.total[0]?.count || 0, page, limit));
-}
-
-/** Loads an approved, unblocked doctor by their user id, or throws 404. */
-async function findPublicDoctor(id) {
-  if (!mongoose.Types.ObjectId.isValid(id)) throw notFound('Doctor not found');
-  const profile = await DoctorProfile.findOne({ user: id, status: 'approved' }).populate('user');
-  if (!profile || !profile.user || profile.user.isBlocked) throw notFound('Doctor not found');
-  return profile;
 }
 
 export async function getDoctor(req, res) {

@@ -9,6 +9,7 @@ import { UPLOADS_DIR } from './services/storage.service.js';
 import authRoutes from './routes/auth.routes.js';
 import patientRoutes from './routes/patient.routes.js';
 import doctorRoutes from './routes/doctor.routes.js';
+import appointmentRoutes from './routes/appointment.routes.js';
 
 /** Builds the Express app. Exported separately from server.js so tests can use it. */
 export function createApp() {
@@ -27,6 +28,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/patients', patientRoutes);
   app.use('/api/doctors', doctorRoutes);
+  app.use('/api/appointments', appointmentRoutes);
 
   app.use('/uploads', express.static(UPLOADS_DIR));
 
